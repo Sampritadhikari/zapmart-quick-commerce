@@ -8,10 +8,7 @@ import {
   MessageSquareMore,
   PackageCheck,
   Phone,
-  Play,
-  ShoppingBag,
   Sun,
-  Zap,
 } from 'lucide-react';
 import { getOrderOtp, useStore } from '../context/StoreContext';
 import { formatRemainingRouteDistance, getRiderCheckpointLabel } from '../data/couponsAndLocations';
@@ -117,8 +114,6 @@ export const OrderTrackingModal: React.FC = () => {
     isTrackerOpen,
     setIsTrackerOpen,
     getOrderProgress,
-    startDemoDeliveryOrder,
-    selectedAddress,
     googleMapsApiKey,
     showToast,
     setIsSupportOpen,
@@ -132,7 +127,6 @@ export const OrderTrackingModal: React.FC = () => {
     orders[0] ||
     null;
 
-  const demoPreviewProgress = 0.58;
   const [promoIndex, setPromoIndex] = useState<number>(0);
   const [rainDelay, setRainDelay] = useState<boolean>(true);
 
@@ -143,22 +137,22 @@ export const OrderTrackingModal: React.FC = () => {
 
   // Subtle auto-rotation on dark top promo strip
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !order) return;
     const timer = window.setInterval(() => {
       setPromoIndex((i) => (i + 1) % PROMO_SLIDES.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [isOpen]);
+  }, [isOpen, order]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !order) return null;
 
   const currentSlide = PROMO_SLIDES[promoIndex];
-  const progress = order ? getOrderProgress(order.id) : demoPreviewProgress;
-  const activeAddress = order ? order.address : selectedAddress;
-  const activeEtaBase = order ? order.etaMins : selectedAddress.etaMins;
-  const activeStatus: OrderStatus = order ? order.status : 'out_for_delivery';
-  const activeRider = order ? order.riderName : 'Ronita Reang';
-  const orderOtp = order ? getOrderOtp(order) : '1279';
+  const progress = getOrderProgress(order.id);
+  const activeAddress = order.address;
+  const activeEtaBase = order.etaMins;
+  const activeStatus: OrderStatus = order.status;
+  const activeRider = order.riderName;
+  const orderOtp = getOrderOtp(order);
   const isAtDoorstep = activeStatus === 'out_for_delivery' && progress >= 0.96;
 
   const totalSecs = activeEtaBase * 60;
@@ -292,11 +286,7 @@ export const OrderTrackingModal: React.FC = () => {
             {/* Horizontal Peeking Card Carousel + Main Zepto Order Status Card */}
             <div className="flex items-stretch gap-2.5">
               <LeftPeekingStageCard
-                onClick={() =>
-                  order
-                    ? showToast(`Order #${order.id} · ${checkpointLabel}`)
-                    : showToast('Start a live demo order below to watch every stage!')
-                }
+                onClick={() => showToast(`Order #${order.id} · ${checkpointLabel}`)}
               />
 
               <div className="flex-1 min-w-0 bg-white rounded-[26px] border border-slate-200/80 shadow-[0_8px_24px_rgba(15,23,42,0.07)] p-3 space-y-2.5">
@@ -443,86 +433,54 @@ export const OrderTrackingModal: React.FC = () => {
                 apiKey={googleMapsApiKey}
               />
 
-              {/* Compact Stage Chips or Empty-Order Action */}
-              {order ? (
-                <div className="space-y-2.5 pt-1">
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {STAGES.map((stage, idx) => {
-                      const done = idx <= currentIdx;
-                      const current = idx === currentIdx;
-                      return (
-                        <div
-                          key={stage.key}
-                          className={`rounded-xl px-2 py-1.5 text-center border text-[10px] font-extrabold flex items-center justify-center gap-1 ${
-                            current
-                              ? 'border-[#7C1FE6]/40 bg-purple-50 text-[#7C1FE6]'
-                              : done
-                              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                              : 'border-slate-100 bg-slate-50 text-slate-400'
-                          }`}
-                        >
-                          {done && <CheckCircle2 className="w-3 h-3 shrink-0" />}
-                          <span className="truncate">{stage.title}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {order.status !== 'delivered' && order.status !== 'cancelled' && (
-                    <div className="px-3 py-2 rounded-xl bg-purple-50/70 border border-purple-100 text-[11px] text-[#4C1D95] font-medium">
-                      Packaging Center automates <strong>Confirmed → Packing → On the Way</strong>.{' '}
-                      <strong>Delivered</strong> gets checked only after you share OTP{' '}
-                      <strong className="font-mono">{orderOtp}</strong> with {activeRider}.
-                    </div>
-                  )}
-
-                  {/* Order Items & Quick Controls */}
-                  <div className="p-3 rounded-2xl bg-[#FAF9FC] border border-[#EBE8F2] text-xs space-y-1.5">
-                    <div className="flex items-center justify-between font-extrabold text-[#1A1625]">
-                      <span className="flex items-center gap-1.5">
-                        <PackageCheck className="w-4 h-4 text-[#E11D48]" />
-                        {order.items.length} Items · {order.address.label}
-                      </span>
-                      <span>
-                        ₹{order.grandTotal} ({order.paymentMethod})
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 truncate">
-                      {order.items.map((i) => `${i.quantity}x ${i.name}`).join(' · ')}
-                    </p>
-                  </div>
+              {/* Compact Stage Chips & Items */}
+              <div className="space-y-2.5 pt-1">
+                <div className="grid grid-cols-4 gap-1.5">
+                  {STAGES.map((stage, idx) => {
+                    const done = idx <= currentIdx;
+                    const current = idx === currentIdx;
+                    return (
+                      <div
+                        key={stage.key}
+                        className={`rounded-xl px-2 py-1.5 text-center border text-[10px] font-extrabold flex items-center justify-center gap-1 ${
+                          current
+                            ? 'border-[#7C1FE6]/40 bg-purple-50 text-[#7C1FE6]'
+                            : done
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                            : 'border-slate-100 bg-slate-50 text-slate-400'
+                        }`}
+                      >
+                        {done && <CheckCircle2 className="w-3 h-3 shrink-0" />}
+                        <span className="truncate">{stage.title}</span>
+                      </div>
+                    );
+                  })}
                 </div>
-              ) : (
-                <div className="p-3.5 rounded-2xl bg-[#FAF9FC] border border-[#EBE8F2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div className="text-xs font-extrabold text-[#1A1625] flex items-center gap-1">
-                      <Zap className="w-3.5 h-3.5 text-[#7C1FE6] fill-[#7C1FE6]" />
-                      No active order placed yet
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Place an order or start a live demo delivery right away.
-                    </p>
+
+                {order.status !== 'delivered' && order.status !== 'cancelled' && (
+                  <div className="px-3 py-2 rounded-xl bg-purple-50/70 border border-purple-100 text-[11px] text-[#4C1D95] font-medium">
+                    Packaging Center automates <strong>Confirmed → Packing → On the Way</strong>.{' '}
+                    <strong>Delivered</strong> gets checked only after you share OTP{' '}
+                    <strong className="font-mono">{orderOtp}</strong> with {activeRider}.
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={closeModal}
-                      className="px-3 py-2 rounded-xl border border-[#E2DCEB] text-slate-700 hover:border-[#2E0B5E] text-xs font-bold flex items-center gap-1 cursor-pointer"
-                    >
-                      <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>Shop</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={startDemoDeliveryOrder}
-                      className="px-3.5 py-2 rounded-xl bg-[#E11D48] hover:bg-[#be123c] text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm cursor-pointer"
-                    >
-                      <Play className="w-3.5 h-3.5 fill-white" />
-                      <span>Start Live Order</span>
-                    </button>
+                )}
+
+                {/* Order Items */}
+                <div className="p-3 rounded-2xl bg-[#FAF9FC] border border-[#EBE8F2] text-xs space-y-1.5">
+                  <div className="flex items-center justify-between font-extrabold text-[#1A1625]">
+                    <span className="flex items-center gap-1.5">
+                      <PackageCheck className="w-4 h-4 text-[#E11D48]" />
+                      {order.items.length} Items · {order.address.label}
+                    </span>
+                    <span>
+                      ₹{order.grandTotal} ({order.paymentMethod})
+                    </span>
                   </div>
+                  <p className="text-[11px] text-slate-500 truncate">
+                    {order.items.map((i) => `${i.quantity}x ${i.name}`).join(' · ')}
+                  </p>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>

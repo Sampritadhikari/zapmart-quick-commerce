@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bike,
   ChevronDown,
   Clock,
   Coffee,
@@ -439,26 +438,6 @@ export const Header: React.FC = () => {
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#2E0B5E]" />
               <span className="hidden lg:inline">Packaging &amp; Store</span>
-            </button>
-
-            <button
-              onClick={openLiveTracker}
-              className={`hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
-                activeTrackingOrder
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                  : 'border-[#E2DCEB] bg-white text-[#2E0B5E] hover:border-[#2E0B5E]'
-              }`}
-              title="Live Delivery Tracking on Google Maps"
-            >
-              <span className="relative flex items-center justify-center">
-                <Bike className="w-4 h-4 text-[#FF3366]" />
-                {activeTrackingOrder && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                )}
-              </span>
-              <span className="hidden md:inline">
-                {activeTrackingOrder ? 'Track Live' : 'Live Track'}
-              </span>
             </button>
 
             {user ? (

@@ -14,7 +14,6 @@ export const Footer: React.FC = () => {
     setActiveTab,
     setIsStoreManagerOpen,
     setIsSupportOpen,
-    openLiveTracker,
   } = useStore();
 
   const jumpToSearch = (term: string) => {
@@ -164,9 +163,6 @@ export const Footer: React.FC = () => {
             className="hover:text-[#2E0B5E] cursor-pointer"
           >
             ZapMart Cafe
-          </button>
-          <button onClick={openLiveTracker} className="hover:text-[#FF3366] cursor-pointer">
-            Live Order Track
           </button>
           <button
             onClick={() => setIsStoreManagerOpen(true)}
