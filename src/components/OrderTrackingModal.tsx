@@ -114,6 +114,7 @@ export const OrderTrackingModal: React.FC = () => {
     isTrackerOpen,
     setIsTrackerOpen,
     getOrderProgress,
+    verifyDeliveryOtp,
     googleMapsApiKey,
     showToast,
     setIsSupportOpen,
@@ -208,6 +209,14 @@ export const OrderTrackingModal: React.FC = () => {
 
   const handleCallRider = () => {
     showToast(`Connecting masked call to ${activeRider}...`);
+  };
+
+  const handleFinishDeliveredOrder = () => {
+    if (order.status !== 'delivered' && order.status !== 'cancelled') {
+      verifyDeliveryOtp(order.id, orderOtp);
+    }
+    closeModal();
+    showToast(`Order #${order.id} delivered & finished!`);
   };
 
   return (
@@ -480,6 +489,27 @@ export const OrderTrackingModal: React.FC = () => {
                     {order.items.map((i) => `${i.quantity}x ${i.name}`).join(' · ')}
                   </p>
                 </div>
+
+                {/* Product Delivered / Finish Order Button */}
+                {order.status === 'out_for_delivery' || order.status === 'delivered' ? (
+                  <button
+                    type="button"
+                    onClick={handleFinishDeliveredOrder}
+                    className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Product Delivered · Finish Order</span>
+                  </button>
+                ) : order.status !== 'cancelled' ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full py-2.5 rounded-2xl bg-slate-100 text-slate-400 border border-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-not-allowed"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Product Delivered unlocks once rider is On the Way</span>
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>
