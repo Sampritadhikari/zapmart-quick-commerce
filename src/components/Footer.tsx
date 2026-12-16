@@ -14,7 +14,13 @@ export const Footer: React.FC = () => {
     setActiveTab,
     setIsStoreManagerOpen,
     setIsSupportOpen,
+    orders,
+    openLiveTracker,
   } = useStore();
+
+  const hasActiveOrder = orders.some(
+    (o) => o.status !== 'delivered' && o.status !== 'cancelled'
+  );
 
   const jumpToSearch = (term: string) => {
     setSearchQuery(term);
@@ -164,6 +170,11 @@ export const Footer: React.FC = () => {
           >
             ZapMart Cafe
           </button>
+          {hasActiveOrder && (
+            <button onClick={openLiveTracker} className="hover:text-[#FF3366] cursor-pointer">
+              Track Active Order
+            </button>
+          )}
           <button
             onClick={() => setIsStoreManagerOpen(true)}
             className="hover:text-[#2E0B5E] cursor-pointer"
