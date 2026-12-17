@@ -91,7 +91,7 @@ export const CartDrawer: React.FC = () => {
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[440px] bg-[#F5F4F9] h-[100dvh] pb-safe flex flex-col shadow-2xl animate-fade-up"
+        className="w-full max-w-[440px] bg-[#F5F4F9] sheet-h-full pb-safe flex flex-col shadow-2xl animate-fade-up"
       >
         {/* Drawer Header */}
         <div className="bg-white px-5 py-4 border-b border-[#EBE8F2] flex items-center justify-between">
@@ -142,7 +142,7 @@ export const CartDrawer: React.FC = () => {
         ) : (
           <>
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+            <div className="flex-1 overflow-y-auto scroll-sheet p-3.5 space-y-3">
               {/* Free Delivery Progress Tracker */}
               <div className="bg-white rounded-2xl p-3.5 border border-[#EBE8F2] space-y-2">
                 {cartTotals.deliveryFee === 0 ? (

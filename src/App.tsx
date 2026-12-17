@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Coffee, Shirt, Smartphone, Sparkles, Sprout, Tag, ToyBrick, Zap } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
@@ -88,7 +88,102 @@ export function App() {
     setSearchQuery,
     superSaverMode,
     paanVerified,
+    isCartOpen,
+    setIsCartOpen,
+    isLocationOpen,
+    setIsLocationOpen,
+    isLoginOpen,
+    setIsLoginOpen,
+    isProfileOpen,
+    setIsProfileOpen,
+    isCouponOpen,
+    setIsCouponOpen,
+    isCheckoutOpen,
+    setIsCheckoutOpen,
+    isPaanGateOpen,
+    setIsPaanGateOpen,
+    isStoreManagerOpen,
+    setIsStoreManagerOpen,
+    isSupportOpen,
+    setIsSupportOpen,
+    isTrackerOpen,
+    setIsTrackerOpen,
+    activeProduct,
+    closeProductDetail,
   } = useStore();
+
+  const anyModalOpen = Boolean(
+    isCartOpen ||
+      isLocationOpen ||
+      isLoginOpen ||
+      isProfileOpen ||
+      isCouponOpen ||
+      isCheckoutOpen ||
+      isPaanGateOpen ||
+      isStoreManagerOpen ||
+      isSupportOpen ||
+      isTrackerOpen ||
+      activeProduct
+  );
+
+  // Unified cross-OS scroll lock (prevents Windows/Linux layout shift + background iOS/Android scroll) & Escape close
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (isSupportOpen) setIsSupportOpen(false);
+      else if (isCouponOpen) setIsCouponOpen(false);
+      else if (isTrackerOpen) setIsTrackerOpen(false);
+      else if (isStoreManagerOpen) setIsStoreManagerOpen(false);
+      else if (isPaanGateOpen) setIsPaanGateOpen(false);
+      else if (isLoginOpen) setIsLoginOpen(false);
+      else if (isLocationOpen) setIsLocationOpen(false);
+      else if (isCheckoutOpen) setIsCheckoutOpen(false);
+      else if (activeProduct) closeProductDetail();
+      else if (isCartOpen) setIsCartOpen(false);
+      else if (isProfileOpen) setIsProfileOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [
+    anyModalOpen,
+    isSupportOpen,
+    setIsSupportOpen,
+    isCouponOpen,
+    setIsCouponOpen,
+    isTrackerOpen,
+    setIsTrackerOpen,
+    isStoreManagerOpen,
+    setIsStoreManagerOpen,
+    isPaanGateOpen,
+    setIsPaanGateOpen,
+    isLoginOpen,
+    setIsLoginOpen,
+    isLocationOpen,
+    setIsLocationOpen,
+    isCheckoutOpen,
+    setIsCheckoutOpen,
+    activeProduct,
+    closeProductDetail,
+    isCartOpen,
+    setIsCartOpen,
+    isProfileOpen,
+    setIsProfileOpen,
+  ]);
 
   const visibleProducts = useMemo(
     () =>

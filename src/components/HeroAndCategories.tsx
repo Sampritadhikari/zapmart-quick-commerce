@@ -14,6 +14,7 @@ import {
 import { CATEGORY_TILES } from '../data/couponsAndLocations';
 import { useStore } from '../context/StoreContext';
 import { ProductArtwork } from './ProductArtwork';
+import { copyToClipboard } from '../utils/platform';
 
 interface HeroSlide {
   id: string;
@@ -157,8 +158,13 @@ export const HeroAndCategories: React.FC = () => {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigator.clipboard?.writeText(activeSlide.couponHint).catch(() => {});
-                    showToast(`Copied code ${activeSlide.couponHint} to clipboard!`);
+                    void copyToClipboard(activeSlide.couponHint).then((ok) => {
+                      showToast(
+                        ok
+                          ? `Copied code ${activeSlide.couponHint} to clipboard!`
+                          : `Promo code: ${activeSlide.couponHint}`
+                      );
+                    });
                   }}
                   className="text-xs font-semibold text-purple-200 hover:text-white bg-white/10 px-3 py-1.5 rounded-lg cursor-pointer"
                   title="Click to copy promo code"

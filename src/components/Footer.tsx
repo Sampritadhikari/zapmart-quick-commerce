@@ -2,6 +2,7 @@ import React from 'react';
 import { PackageOpen, ShoppingCart, Smartphone, Zap } from 'lucide-react';
 import { CATEGORY_TILES, POPULAR_SEARCH_TAGS } from '../data/couponsAndLocations';
 import { useStore } from '../context/StoreContext';
+import { smoothScrollToTop } from '../utils/platform';
 
 export const Footer: React.FC = () => {
   const {
@@ -24,7 +25,7 @@ export const Footer: React.FC = () => {
 
   const jumpToSearch = (term: string) => {
     setSearchQuery(term);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollToTop();
   };
 
   return (
@@ -122,7 +123,7 @@ export const Footer: React.FC = () => {
                     openPaanCorner();
                   } else {
                     setSelectedCategoryId(cat.id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    smoothScrollToTop();
                   }
                 }}
                 className="text-left hover:text-[#FF3366] py-1 cursor-pointer"
@@ -155,7 +156,7 @@ export const Footer: React.FC = () => {
           <button
             onClick={() => {
               setActiveTab('all');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              smoothScrollToTop();
             }}
             className="hover:text-[#2E0B5E] cursor-pointer"
           >
@@ -164,7 +165,7 @@ export const Footer: React.FC = () => {
           <button
             onClick={() => {
               setActiveTab('cafe');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              smoothScrollToTop();
             }}
             className="hover:text-[#2E0B5E] cursor-pointer"
           >

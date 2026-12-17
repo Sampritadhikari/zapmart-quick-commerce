@@ -27,7 +27,7 @@ export const CouponModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[90dvh] flex flex-col pb-safe"
+        className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up sheet-max-h-90 flex flex-col pb-safe"
       >
         <div className="px-5 py-4 border-b border-[#EBE8F2] flex items-center justify-between">
           <h3 className="text-base font-extrabold text-[#1A1625] flex items-center gap-2">
@@ -42,7 +42,7 @@ export const CouponModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto scroll-sheet">
           {/* Manual Coupon Entry */}
           <div className="flex gap-2">
             <input

@@ -86,7 +86,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, compact = fal
             className={`absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer ${
               isSaved
                 ? 'bg-[#FF3366]/10 text-[#FF3366]'
-                : 'bg-white/90 text-slate-400 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 hover:text-[#FF3366]'
+                : 'bg-white/90 text-slate-400 opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 hover:text-[#FF3366]'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-[#FF3366]' : ''}`} />

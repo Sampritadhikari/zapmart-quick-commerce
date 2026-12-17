@@ -226,7 +226,7 @@ export const OrderTrackingModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[500px] h-[100dvh] sm:h-auto sm:max-h-[94dvh] bg-[#F2F3F7] rounded-none sm:rounded-[30px] shadow-2xl overflow-hidden animate-fade-up flex flex-col pb-safe"
+        className="w-full sm:max-w-[500px] sheet-h-full sm-sheet-max-h-94 bg-[#F2F3F7] rounded-none sm:rounded-[30px] shadow-2xl overflow-hidden animate-fade-up flex flex-col pb-safe"
       >
         {/* Top White Navigation Bar */}
         <div className="bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -255,7 +255,7 @@ export const OrderTrackingModal: React.FC = () => {
         </div>
 
         {/* Scrollable Sheet Content */}
-        <div className="overflow-y-auto flex-1 bg-[#F2F3F7]">
+        <div className="overflow-y-auto scroll-sheet flex-1 bg-[#F2F3F7]">
           {/* Dark Hero Promo Strip (matching exact black APPLY NOW > banner + dots) */}
           <div className="bg-[#08080B] text-white px-4 pt-3 pb-5">
             <div className="flex items-center justify-between gap-3">

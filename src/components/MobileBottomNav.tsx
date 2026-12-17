@@ -1,6 +1,7 @@
 import React from 'react';
 import { Bike, Home, LayoutGrid, ShoppingBag, User } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { smoothScrollToElement, smoothScrollToTop } from '../utils/platform';
 
 export const MobileBottomNav: React.FC = () => {
   const {
@@ -26,7 +27,7 @@ export const MobileBottomNav: React.FC = () => {
     setActiveTab('all');
     setSelectedCategoryId(null);
     setSearchQuery('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollToTop();
   };
 
   const handleGoCategories = () => {
@@ -35,12 +36,7 @@ export const MobileBottomNav: React.FC = () => {
       setActiveTab('all');
     }
     setTimeout(() => {
-      const el = document.getElementById('zap-categories');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 280, behavior: 'smooth' });
-      }
+      smoothScrollToElement('zap-categories', 280);
     }, 60);
   };
 

@@ -6,6 +6,7 @@ import {
   calculateDynamicEtaMins,
   getRiderCheckpointLabel,
 } from '../data/couponsAndLocations';
+import { safeStorageGet, safeStorageRemove, safeStorageSet } from '../utils/platform';
 
 function defaultProgressForStatus(status: OrderStatus): number {
   if (status === 'delivered') return 1;
@@ -277,7 +278,7 @@ const STORAGE_KEYS = {
 
 function loadJSON<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = safeStorageGet(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -384,7 +385,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [orderProgressMap]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ORDER_PROGRESS, JSON.stringify(orderProgressMap));
+    safeStorageSet(STORAGE_KEYS.ORDER_PROGRESS, JSON.stringify(orderProgressMap));
   }, [orderProgressMap]);
 
   useEffect(() => {
@@ -476,11 +477,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [googleMapsApiKey, setGoogleMapsApiKeyState] = useState<string>(() => {
     const envKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
     if (envKey) return envKey;
-    try {
-      return localStorage.getItem(STORAGE_KEYS.GMAPS_KEY) || '';
-    } catch {
-      return '';
-    }
+    return safeStorageGet(STORAGE_KEYS.GMAPS_KEY) || '';
   });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -498,70 +495,66 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [toastMessage]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    safeStorageSet(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.STOCK, JSON.stringify(stockMap));
+    safeStorageSet(STORAGE_KEYS.STOCK, JSON.stringify(stockMap));
   }, [stockMap]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
+    safeStorageSet(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
   }, [coupons]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    safeStorageSet(STORAGE_KEYS.CART, JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+    safeStorageSet(STORAGE_KEYS.USER, JSON.stringify(user));
   }, [user]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    safeStorageSet(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ADDRESSES, JSON.stringify(addresses));
+    safeStorageSet(STORAGE_KEYS.ADDRESSES, JSON.stringify(addresses));
   }, [addresses]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SELECTED_ADDR, JSON.stringify(selectedAddress));
+    safeStorageSet(STORAGE_KEYS.SELECTED_ADDR, JSON.stringify(selectedAddress));
   }, [selectedAddress]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.RECENT_SEARCH, JSON.stringify(recentSearches));
+    safeStorageSet(STORAGE_KEYS.RECENT_SEARCH, JSON.stringify(recentSearches));
   }, [recentSearches]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TRENDING_SEARCH, JSON.stringify(trendingSearches));
+    safeStorageSet(STORAGE_KEYS.TRENDING_SEARCH, JSON.stringify(trendingSearches));
   }, [trendingSearches]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.RECENT_VIEWED, JSON.stringify(recentViewedIds));
+    safeStorageSet(STORAGE_KEYS.RECENT_VIEWED, JSON.stringify(recentViewedIds));
   }, [recentViewedIds]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+    safeStorageSet(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PAAN, JSON.stringify(paanVerified));
+    safeStorageSet(STORAGE_KEYS.PAAN, JSON.stringify(paanVerified));
   }, [paanVerified]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.TICKETS, JSON.stringify(supportTickets));
+    safeStorageSet(STORAGE_KEYS.TICKETS, JSON.stringify(supportTickets));
   }, [supportTickets]);
 
   const setGoogleMapsApiKey = (key: string) => {
     const clean = key.trim();
     setGoogleMapsApiKeyState(clean);
-    try {
-      if (clean) localStorage.setItem(STORAGE_KEYS.GMAPS_KEY, clean);
-      else localStorage.removeItem(STORAGE_KEYS.GMAPS_KEY);
-    } catch {
-      // Ignore storage errors
-    }
+    if (clean) safeStorageSet(STORAGE_KEYS.GMAPS_KEY, clean);
+    else safeStorageRemove(STORAGE_KEYS.GMAPS_KEY);
     showToast(clean ? 'Google Maps API key connected!' : 'Google Maps API key cleared');
   };
 

@@ -80,7 +80,7 @@ export const ProductDetailModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92dvh] pb-safe flex flex-col animate-fade-up"
+        className="relative w-full max-w-4xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden sheet-max-h-92 pb-safe flex flex-col animate-fade-up"
       >
         {/* Top Modal Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#EBE8F2] bg-white sticky top-0 z-10">
@@ -112,7 +112,7 @@ export const ProductDetailModal: React.FC = () => {
         </div>
 
         {/* Scrollable Content */}
-        <div className="overflow-y-auto p-5 sm:p-7 space-y-7">
+        <div className="overflow-y-auto scroll-sheet p-5 sm:p-7 space-y-7">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
             {/* Left Image Studio Stage */}
             <div className="md:col-span-5 space-y-3">

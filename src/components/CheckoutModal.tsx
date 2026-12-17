@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { copyToClipboard, isAppleTouchDevice, isTouchMobileDevice } from '../utils/platform';
 
 const MERCHANT_VPA = 'zapmart@okicici';
 const MERCHANT_NAME = 'ZapMart Quick Commerce';
@@ -143,12 +144,12 @@ export const CheckoutModal: React.FC = () => {
   if (!isCheckoutOpen) return null;
 
   const handleCopyVpa = async () => {
-    try {
-      await navigator.clipboard.writeText(MERCHANT_VPA);
+    const ok = await copyToClipboard(MERCHANT_VPA);
+    if (ok) {
       setCopiedVpa(true);
       showToast(`Copied UPI ID: ${MERCHANT_VPA}`);
       setTimeout(() => setCopiedVpa(false), 1800);
-    } catch {
+    } else {
       showToast(`UPI ID: ${MERCHANT_VPA}`);
     }
   };
@@ -170,8 +171,12 @@ export const CheckoutModal: React.FC = () => {
         return;
       }
       paymentLabel = upiId.trim() ? `UPI (${upiId.trim()})` : `UPI (${upiApp})`;
-      if (typeof navigator !== 'undefined' && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        window.location.href = appRedirectUrl;
+      if (isTouchMobileDevice() && !isAppleTouchDevice()) {
+        try {
+          window.location.href = appRedirectUrl;
+        } catch {
+          // Ignore unsupported scheme error on webviews
+        }
       }
     } else if (selectedMethod === 'Card') {
       const digits = cardNumber.replace(/\D/g, '');
@@ -210,7 +215,7 @@ export const CheckoutModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92dvh] flex flex-col pb-safe"
+        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up sheet-max-h-92 flex flex-col pb-safe"
       >
         <div className="px-6 py-4 border-b border-[#EBE8F2] flex items-center justify-between">
           <div>
@@ -228,7 +233,7 @@ export const CheckoutModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="p-4 sm:p-6 space-y-4 flex-1 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-4 flex-1 overflow-y-auto scroll-sheet">
           {/* Address Review + Direct Current Location Booking */}
           <div className="p-3.5 rounded-2xl bg-[#FAF9FC] border border-[#EBE8F2] space-y-2.5">
             <div className="flex items-start justify-between gap-3">

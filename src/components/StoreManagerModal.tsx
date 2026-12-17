@@ -146,7 +146,7 @@ export const StoreManagerModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col max-h-[92dvh] pb-safe"
+        className="w-full max-w-3xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col sheet-max-h-92 pb-safe"
       >
         {/* Header */}
         <div className="bg-gradient-to-r from-[#2E0B5E] to-[#4A148C] text-white px-6 py-4 flex items-center justify-between gap-3">
@@ -229,7 +229,7 @@ export const StoreManagerModal: React.FC = () => {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto scroll-sheet p-5 sm:p-6 space-y-4">
           {tab === 'orders' && (
             <div className="space-y-4">
               {/* Packaging Center Automation Panel */}

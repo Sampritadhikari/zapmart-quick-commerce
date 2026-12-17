@@ -91,13 +91,19 @@ export const Header: React.FC = () => {
   }, [suggestionsPool.length]);
 
   useEffect(() => {
-    const onDocClick = (e: MouseEvent) => {
+    const onDocClick = (e: Event) => {
       if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
         setSearchFocused(false);
       }
     };
-    document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
+    const eventName =
+      typeof window !== 'undefined' && 'PointerEvent' in window ? 'pointerdown' : 'mousedown';
+    document.addEventListener(eventName, onDocClick);
+    document.addEventListener('touchstart', onDocClick, { passive: true });
+    return () => {
+      document.removeEventListener(eventName, onDocClick);
+      document.removeEventListener('touchstart', onDocClick);
+    };
   }, []);
 
   const instantMatches = useMemo(() => {

@@ -41,7 +41,7 @@ export const SupportModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col max-h-[90dvh] pb-safe"
+        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col sheet-max-h-90 pb-safe"
       >
         <div className="bg-gradient-to-r from-[#2E0B5E] to-[#FF3366] text-white px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -59,7 +59,7 @@ export const SupportModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto text-xs">
+        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto scroll-sheet text-xs">
           <div className="space-y-2">
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Quick Answers

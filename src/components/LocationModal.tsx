@@ -259,7 +259,7 @@ export const LocationModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92dvh] flex flex-col pb-safe"
+        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-up sheet-max-h-92 flex flex-col pb-safe"
       >
         <div className="px-5 sm:px-6 py-4 border-b border-[#EBE8F2] flex items-center justify-between shrink-0">
           <h3 className="text-lg font-extrabold text-[#1A1625]">Your Delivery Location</h3>
@@ -271,7 +271,7 @@ export const LocationModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="p-4 sm:p-6 space-y-4 flex-1 overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-4 flex-1 overflow-y-auto scroll-sheet">
           {!addingNew ? (
             <>
               {/* Search via Google Places (New) if API key is configured, else local filter */}

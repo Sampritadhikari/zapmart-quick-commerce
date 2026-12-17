@@ -69,7 +69,7 @@ export const ProfileDrawer: React.FC = () => {
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[430px] bg-[#F5F4F9] h-[100dvh] pb-safe flex flex-col shadow-2xl animate-fade-up"
+        className="w-full max-w-[430px] bg-[#F5F4F9] sheet-h-full pb-safe flex flex-col shadow-2xl animate-fade-up"
       >
         {/* Header */}
         <div className="bg-gradient-to-r from-[#2E0B5E] to-[#4A148C] text-white p-5">
@@ -236,7 +236,7 @@ export const ProfileDrawer: React.FC = () => {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="flex-1 overflow-y-auto scroll-sheet p-4 space-y-3">
           {tab === 'orders' ? (
             orders.length === 0 ? (
               <div className="text-center py-12 space-y-2">

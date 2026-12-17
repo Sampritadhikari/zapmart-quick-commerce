@@ -66,7 +66,7 @@ export const LoginModal: React.FC = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-y-auto max-h-[94dvh] pb-safe grid grid-cols-1 md:grid-cols-12 animate-fade-up"
+        className="w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-y-auto scroll-sheet sheet-max-h-94 pb-safe grid grid-cols-1 md:grid-cols-12 animate-fade-up"
       >
         {/* Left Brand Showcase Panel */}
         <div className="md:col-span-5 bg-gradient-to-br from-[#2E0B5E] via-[#4A148C] to-[#FF3366] text-white p-6 sm:p-7 flex flex-col justify-between">
